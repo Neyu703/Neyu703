@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="150" viewBox="0 0 480 150">
+<style>
+  svg { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .card { fill: #ffffff; stroke: #d0d7de; }
+  .muted { fill: #59636e; font-size: 13px; }
+  .number { font-size: 30px; font-weight: 700; }
+  .added { fill: #1a7f37; }
+  .removed { fill: #cf222e; }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #0d1117; stroke: #30363d; }
+    .muted { fill: #9198a1; }
+    .added { fill: #3fb950; }
+    .removed { fill: #f85149; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="479" height="149" rx="10"/>
+<text class="muted" x="24" y="32">Lines of code pushed</text>
+<text class="number added" x="24" y="76">+589,228</text>
+<text class="number removed" x="456" y="76" text-anchor="end">−231,464</text>
+<rect class="added" x="24" y="94" width="308" height="10" rx="3"/>
+<rect class="removed" x="335" y="94" width="121" height="10" rx="3"/>
+<text class="muted" x="24" y="131">2,582 commits</text>
+</svg>

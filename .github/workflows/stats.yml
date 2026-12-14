@@ -1,7 +1,7 @@
 name: stats
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,5 +22,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet || git commit -am "chore: update stats"
+          git add stats.svg
+          git diff --cached --quiet || git commit -m "chore: update stats"
           git push
