@@ -2,7 +2,7 @@
 
 I build web apps and desktop tools, mostly with React, TypeScript and Python. At work I also use Delphi, and I've worked with PHP.
 
-![React, TypeScript, Python, PHP, MySQL, Docker](https://skillicons.dev/icons?i=react,ts,python,php,mysql,docker)
+![React, TypeScript, Python, FastAPI, PHP, MySQL, Docker](https://skillicons.dev/icons?i=react,ts,python,fastapi,php,mysql,docker)
 
 ## Projects
 
