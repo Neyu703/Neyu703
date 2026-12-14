@@ -18,7 +18,7 @@ EXCLUDED = re.compile(
 
 
 # Label, days, font size and bar height, ordered by size and relevance.
-PERIODS = (("Last 12 months", 365, 30, 10), ("Last 30 days", 30, 22, 7), ("Last 7 days", 7, 17, 5), ("All time", math.inf, 17, 5))
+PERIODS = (("Last 7 days", 7, 30, 10), ("Last 30 days", 30, 22, 7), ("Last 12 months", 365, 17, 5), ("All time", math.inf, 17, 5))
 
 CARD = """<svg xmlns="http://www.w3.org/2000/svg" width="480" height="{height}" viewBox="0 0 480 {height}">
 <style>
