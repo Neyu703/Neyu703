@@ -1,5 +1,6 @@
-"""Write the total of pushed lines across all own repositories into README.md."""
+"""Write the total of pushed lines across own and organization repositories into README.md."""
 
+import os
 import pathlib
 import re
 import subprocess
@@ -13,28 +14,41 @@ EXCLUDED = re.compile(
 )
 
 
-def run(*command: str) -> str:
+def run(*command: str, token: str) -> str:
     # Output is captured on purpose: logs of a public repo must not show private repo names.
-    result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
+    environment = {**os.environ, "GH_TOKEN": token}
+    result = subprocess.run(command, env=environment, capture_output=True, encoding="utf-8", errors="replace")
     if result.returncode != 0:
         raise SystemExit(f"{command[0]} failed with exit code {result.returncode}")
     return result.stdout
 
 
+def required(name: str) -> str:
+    value = os.environ.get(name)
+    if not value:
+        raise SystemExit(f"{name} is missing")
+    return value
+
+
+def list_repositories(endpoint: str, token: str) -> list[tuple[str, str]]:
+    names = run("gh", "api", "--paginate", endpoint, "--jq", ".[] | select(.fork | not) | .full_name", token=token)
+    return [(name, token) for name in names.split()]
+
+
 def main() -> None:
-    names = run(
-        "gh", "api", "--paginate", "user/repos?affiliation=owner&per_page=100",
-        "--jq", ".[] | select(.fork | not) | .full_name",
-    ).split()
+    own_token = required("GH_TOKEN")
+    repositories = list_repositories("user/repos?affiliation=owner&per_page=100", own_token)
+    repositories += list_repositories(f"orgs/{required('ORG_NAME')}/repos?per_page=100", required("ORG_TOKEN"))
     seen: set[str] = set()
     added = removed = 0
     with tempfile.TemporaryDirectory() as root:
-        for index, name in enumerate(names):
+        for index, (name, token) in enumerate(repositories):
             target = f"{root}/{index}"
-            run("gh", "repo", "clone", name, target, "--", "--bare", "--quiet")
+            run("gh", "repo", "clone", name, target, "--", "--bare", "--quiet", token=token)
             log = run(
                 "git", "-C", target, "log", "--all", "--no-merges",
                 "--author=Neyu703", "--numstat", "--format=@%H",
+                token=token,
             )
             counted = False
             for line in log.splitlines():

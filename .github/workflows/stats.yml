@@ -13,6 +13,8 @@ jobs:
       - name: Count lines
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+          ORG_TOKEN: ${{ secrets.STATS_ORG_TOKEN }}
+          ORG_NAME: ${{ secrets.STATS_ORG }}
         run: |
           gh auth setup-git
           python count.py
