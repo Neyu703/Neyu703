@@ -15,27 +15,27 @@
 </style>
 <rect class="card" x="0.5" y="0.5" width="479" height="316" rx="10"/>
 <text class="muted" x="24" y="30">Last 7 days</text>
-<text class="muted" x="456" y="30" text-anchor="end">232 commits</text>
-<text class="number added" style="font-size: 30px" x="24" y="66">+30,929</text>
-<text class="number removed" style="font-size: 30px" x="456" y="66" text-anchor="end">−60,027</text>
-<rect class="added" x="24" y="76" width="146" height="10" rx="2"/>
-<rect class="removed" x="173" y="76" width="283" height="10" rx="2"/>
+<text class="muted" x="456" y="30" text-anchor="end">223 commits</text>
+<text class="number added" style="font-size: 30px" x="24" y="66">+31,078</text>
+<text class="number removed" style="font-size: 30px" x="456" y="66" text-anchor="end">−59,796</text>
+<rect class="added" x="24" y="76" width="147" height="10" rx="2"/>
+<rect class="removed" x="174" y="76" width="282" height="10" rx="2"/>
 <text class="muted" x="24" y="116">Last 30 days</text>
-<text class="muted" x="456" y="116" text-anchor="end">1,076 commits</text>
-<text class="number added" style="font-size: 22px" x="24" y="144">+266,082</text>
-<text class="number removed" style="font-size: 22px" x="456" y="144" text-anchor="end">−191,151</text>
-<rect class="added" x="24" y="154" width="250" height="7" rx="2"/>
-<rect class="removed" x="277" y="154" width="179" height="7" rx="2"/>
+<text class="muted" x="456" y="116" text-anchor="end">1,084 commits</text>
+<text class="number added" style="font-size: 22px" x="24" y="144">+262,273</text>
+<text class="number removed" style="font-size: 22px" x="456" y="144" text-anchor="end">−190,586</text>
+<rect class="added" x="24" y="154" width="248" height="7" rx="2"/>
+<rect class="removed" x="275" y="154" width="181" height="7" rx="2"/>
 <text class="muted" x="24" y="191">Last 12 months</text>
-<text class="muted" x="456" y="191" text-anchor="end">2,730 commits</text>
-<text class="number added" style="font-size: 17px" x="24" y="214">+611,250</text>
-<text class="number removed" style="font-size: 17px" x="456" y="214" text-anchor="end">−290,015</text>
+<text class="muted" x="456" y="191" text-anchor="end">2,747 commits</text>
+<text class="number added" style="font-size: 17px" x="24" y="214">+612,226</text>
+<text class="number removed" style="font-size: 17px" x="456" y="214" text-anchor="end">−290,109</text>
 <rect class="added" x="24" y="224" width="291" height="5" rx="2"/>
 <rect class="removed" x="318" y="224" width="138" height="5" rx="2"/>
 <text class="muted" x="24" y="259">All time</text>
-<text class="muted" x="456" y="259" text-anchor="end">2,748 commits</text>
-<text class="number added" style="font-size: 17px" x="24" y="282">+611,855</text>
-<text class="number removed" style="font-size: 17px" x="456" y="282" text-anchor="end">−290,202</text>
+<text class="muted" x="456" y="259" text-anchor="end">2,765 commits</text>
+<text class="number added" style="font-size: 17px" x="24" y="282">+612,831</text>
+<text class="number removed" style="font-size: 17px" x="456" y="282" text-anchor="end">−290,296</text>
 <rect class="added" x="24" y="292" width="291" height="5" rx="2"/>
 <rect class="removed" x="318" y="292" width="138" height="5" rx="2"/>
 </svg>
