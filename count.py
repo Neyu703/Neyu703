@@ -36,9 +36,9 @@ STYLE = """<style>
   .removed { fill: #cf222e; }
   .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 2 4; }
   .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  .line.added { stroke: #1a7f37; }
-  .line.removed { stroke: #cf222e; }
-  .line.net { stroke: #0969da; stroke-width: 2.5; }
+  .line.added { fill: none; stroke: #1a7f37; }
+  .line.removed { fill: none; stroke: #cf222e; }
+  .line.net { fill: none; stroke: #0969da; stroke-width: 2.5; }
   .net-text { fill: #0969da; }
   .zero { stroke: #59636e; stroke-width: 1; }
   .big { font-size: 28px; font-weight: 700; }
