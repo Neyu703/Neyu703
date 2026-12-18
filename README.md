@@ -14,3 +14,5 @@ I build web apps and desktop tools, mostly with React, TypeScript and Python. At
 ## Activity
 
 ![Lines of code pushed](stats.svg)
+
+![Lines of code pushed per month](history.svg)
