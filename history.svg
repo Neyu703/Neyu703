@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="272" viewBox="0 0 480 272">
+<style>
+  svg { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .card { fill: #ffffff; stroke: #d0d7de; }
+  .muted { fill: #59636e; font-size: 13px; }
+  .small { font-size: 11px; }
+  .number { font-weight: 700; }
+  .added { fill: #1a7f37; }
+  .removed { fill: #cf222e; }
+  .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 2 4; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .line.added { stroke: #1a7f37; }
+  .line.removed { stroke: #cf222e; }
+  .line.net { stroke: #0969da; stroke-width: 2.5; }
+  .net-text { fill: #0969da; }
+  .zero { stroke: #59636e; stroke-width: 1; }
+  .big { font-size: 28px; font-weight: 700; }
+  .stop-added { stop-color: #1a7f37; }
+  .stop-removed { stop-color: #cf222e; }
+  .dot { fill: #0969da; stroke: #ffffff; stroke-width: 2; }
+  .ring { fill: none; stroke: #0969da; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out 2s infinite; opacity: 0; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+  .fade { opacity: 0; animation: fade 1.2s ease-out 0.6s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pulse { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+  @media (prefers-reduced-motion: reduce) {
+    .draw, .fade, .ring { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .ring { opacity: 0; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #0d1117; stroke: #30363d; }
+    .muted { fill: #9198a1; }
+    .added { fill: #3fb950; }
+    .removed { fill: #f85149; }
+    .grid { stroke: #30363d; }
+    .line.added { stroke: #3fb950; }
+    .line.removed { stroke: #f85149; }
+    .line.net { stroke: #58a6ff; }
+    .net-text { fill: #58a6ff; }
+    .zero { stroke: #9198a1; }
+    .stop-added { stop-color: #3fb950; }
+    .stop-removed { stop-color: #f85149; }
+    .dot { fill: #58a6ff; stroke: #0d1117; }
+    .ring { stroke: #58a6ff; }
+  }
+</style><defs>
+  <linearGradient id="fill-added" x1="0" y1="0" x2="0" y2="1">
+    <stop class="stop-added" offset="0" stop-opacity="0.55"/>
+    <stop class="stop-added" offset="1" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fill-removed" x1="0" y1="1" x2="0" y2="0">
+    <stop class="stop-removed" offset="0" stop-opacity="0.55"/>
+    <stop class="stop-removed" offset="1" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="glow" x="-5%" y="-30%" width="110%" height="160%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect class="card" x="0.5" y="0.5" width="479" height="271" rx="10"/>
+<text class="muted" x="24" y="30">Lines per month</text>
+<text class="big net-text" x="24" y="64">+323,537<tspan class="muted small"> net, all time</tspan></text>
+<text class="muted small added" x="456" y="30" text-anchor="end">+ added</text>
+<text class="muted small removed" x="456" y="46" text-anchor="end">− removed</text>
+<text class="muted small net-text" x="456" y="62" text-anchor="end">● net</text>
+<line class="grid" x1="24" x2="456" y1="96" y2="96"/>
+<line class="grid" x1="24" x2="456" y1="224" y2="224"/>
+<text class="muted small" x="24" y="91">+229,984</text>
+<text class="muted small" x="24" y="237">−229,984</text>
+<path class="fade" fill="url(#fill-added)" d="M24.0,159.8 C28.8,159.9 43.2,160.0 52.8,160.0 C62.4,160.0 72.0,160.0 81.6,160.0 C91.2,160.0 100.8,160.0 110.4,160.0 C120.0,160.0 129.6,160.0 139.2,160.0 C148.8,160.0 158.4,160.0 168.0,160.0 C177.6,160.0 187.2,160.0 196.8,160.0 C206.4,160.0 216.0,160.0 225.6,160.0 C235.2,160.0 244.8,160.0 254.4,160.0 C264.0,160.0 273.6,160.0 283.2,160.0 C292.8,160.0 302.4,162.4 312.0,160.0 C321.6,157.6 331.2,150.1 340.8,145.8 C350.4,141.5 360.0,135.7 369.6,134.2 C379.2,132.6 388.8,142.8 398.4,136.5 C408.0,130.1 417.6,99.3 427.2,96.0 C436.8,92.7 451.2,113.4 456.0,116.8 L456,160.0 L24,160.0 Z"/>
+<path class="fade" fill="url(#fill-removed)" d="M24.0,160.1 C28.8,160.0 43.2,160.0 52.8,160.0 C62.4,160.0 72.0,160.0 81.6,160.0 C91.2,160.0 100.8,160.0 110.4,160.0 C120.0,160.0 129.6,160.0 139.2,160.0 C148.8,160.0 158.4,160.0 168.0,160.0 C177.6,160.0 187.2,160.0 196.8,160.0 C206.4,160.0 216.0,160.0 225.6,160.0 C235.2,160.0 244.8,160.0 254.4,160.0 C264.0,160.0 273.6,160.0 283.2,160.0 C292.8,160.0 302.4,159.5 312.0,160.0 C321.6,160.5 331.2,162.2 340.8,162.9 C350.4,163.7 360.0,163.9 369.6,164.6 C379.2,165.3 388.8,162.8 398.4,167.2 C408.0,171.6 417.6,186.3 427.2,190.9 C436.8,195.6 451.2,194.4 456.0,195.1 L456,160.0 L24,160.0 Z"/>
+<line class="zero" x1="24" x2="456" y1="160.0" y2="160.0"/>
+<path class="line added draw" pathLength="1"  d="M24.0,159.8 C28.8,159.9 43.2,160.0 52.8,160.0 C62.4,160.0 72.0,160.0 81.6,160.0 C91.2,160.0 100.8,160.0 110.4,160.0 C120.0,160.0 129.6,160.0 139.2,160.0 C148.8,160.0 158.4,160.0 168.0,160.0 C177.6,160.0 187.2,160.0 196.8,160.0 C206.4,160.0 216.0,160.0 225.6,160.0 C235.2,160.0 244.8,160.0 254.4,160.0 C264.0,160.0 273.6,160.0 283.2,160.0 C292.8,160.0 302.4,162.4 312.0,160.0 C321.6,157.6 331.2,150.1 340.8,145.8 C350.4,141.5 360.0,135.7 369.6,134.2 C379.2,132.6 388.8,142.8 398.4,136.5 C408.0,130.1 417.6,99.3 427.2,96.0 C436.8,92.7 451.2,113.4 456.0,116.8"/>
+<path class="line removed draw" pathLength="1"  d="M24.0,160.1 C28.8,160.0 43.2,160.0 52.8,160.0 C62.4,160.0 72.0,160.0 81.6,160.0 C91.2,160.0 100.8,160.0 110.4,160.0 C120.0,160.0 129.6,160.0 139.2,160.0 C148.8,160.0 158.4,160.0 168.0,160.0 C177.6,160.0 187.2,160.0 196.8,160.0 C206.4,160.0 216.0,160.0 225.6,160.0 C235.2,160.0 244.8,160.0 254.4,160.0 C264.0,160.0 273.6,160.0 283.2,160.0 C292.8,160.0 302.4,159.5 312.0,160.0 C321.6,160.5 331.2,162.2 340.8,162.9 C350.4,163.7 360.0,163.9 369.6,164.6 C379.2,165.3 388.8,162.8 398.4,167.2 C408.0,171.6 417.6,186.3 427.2,190.9 C436.8,195.6 451.2,194.4 456.0,195.1"/>
+<g filter="url(#glow)"><path class="line net draw" pathLength="1"  d="M24.0,159.9 C28.8,159.9 43.2,160.0 52.8,160.0 C62.4,160.0 72.0,160.0 81.6,160.0 C91.2,160.0 100.8,160.0 110.4,160.0 C120.0,160.0 129.6,160.0 139.2,160.0 C148.8,160.0 158.4,160.0 168.0,160.0 C177.6,160.0 187.2,160.0 196.8,160.0 C206.4,160.0 216.0,160.0 225.6,160.0 C235.2,160.0 244.8,160.0 254.4,160.0 C264.0,160.0 273.6,160.0 283.2,160.0 C292.8,160.0 302.4,161.9 312.0,160.0 C321.6,158.1 331.2,152.3 340.8,148.8 C350.4,145.2 360.0,139.6 369.6,138.8 C379.2,137.9 388.8,145.6 398.4,143.7 C408.0,141.7 417.6,125.6 427.2,126.9 C436.8,128.3 451.2,147.8 456.0,151.9"/></g>
+<g class="fade"><circle class="dot" cx="456.0" cy="151.9" r="4.5"/><circle class="ring" cx="456.0" cy="151.9" r="4.5"/></g>
+<g class="fade"><circle class="added" cx="427.2" cy="96.0" r="3"/><text class="muted small" x="427.2" y="88.0" text-anchor="end">peak +229,984 · Nov 2026</text></g>
+<text class="muted small" x="24.0" y="256" text-anchor="start">2025</text>
+<text class="muted small" x="139.2" y="256" text-anchor="middle">2026</text>
+</svg>
