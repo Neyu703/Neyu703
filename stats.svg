@@ -53,9 +53,9 @@
 <rect class="added" x="24" y="76" width="154" height="10" rx="2"/>
 <rect class="removed" x="181" y="76" width="275" height="10" rx="2"/>
 <text class="muted" x="24" y="116">Last 30 days</text>
-<text class="muted" x="456" y="116" text-anchor="end">1,172 commits</text>
-<text class="number added" style="font-size: 22px" x="24" y="144">+266,300</text>
-<text class="number removed" style="font-size: 22px" x="456" y="144" text-anchor="end">−191,738</text>
+<text class="muted" x="456" y="116" text-anchor="end">1,158 commits</text>
+<text class="number added" style="font-size: 22px" x="24" y="144">+264,514</text>
+<text class="number removed" style="font-size: 22px" x="456" y="144" text-anchor="end">−190,841</text>
 <rect class="added" x="24" y="154" width="249" height="7" rx="2"/>
 <rect class="removed" x="276" y="154" width="180" height="7" rx="2"/>
 <text class="muted" x="24" y="191">Last 12 months</text>
