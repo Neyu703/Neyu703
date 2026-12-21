@@ -13,6 +13,9 @@ I build web apps and desktop tools, mostly with React, TypeScript and Python. At
 
 ## Activity
 
-![Lines of code pushed](stats.svg)
-
-![Lines of code pushed per month](history.svg)
+<table>
+  <tr>
+    <td width="50%"><img src="stats.svg" alt="Lines of code pushed" width="100%"></td>
+    <td width="50%"><img src="history.svg" alt="Lines of code pushed per month" width="100%"></td>
+  </tr>
+</table>

@@ -160,6 +160,11 @@ DEFS = """<defs>
 </defs>"""
 
 
+def card_height() -> int:
+    """Height of the stats card; the history card matches it so both sit side by side."""
+    return sum(46 + size + bar for _, _, size, bar in PERIODS) + 20
+
+
 def render_history(monthly: dict[tuple[int, int], Totals]) -> str:
     """Added above and removed below the zero line, with the net change as a glowing line on top."""
     first, last = min(monthly), max(monthly)
@@ -169,7 +174,7 @@ def render_history(monthly: dict[tuple[int, int], Totals]) -> str:
         for index in range(months)
     ]
     totals = [monthly.get(label, Totals()) for label in labels]
-    left, width, top, bottom = 24, 432, 96, 224
+    left, width, top, bottom = 24, 432, 96, card_height() - 48
     middle = (top + bottom) / 2
     peak = max(
         [total.added for total in totals] + [total.removed for total in totals] + [1]
