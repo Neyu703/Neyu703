@@ -10,12 +10,13 @@ I build web apps and desktop tools, mostly with React, TypeScript and Python. At
 - **[ContentDownloader](https://github.com/Neyu703/ContentDownloader)**: paste a link, get MP3 or MP4. One Expo app for Android and the browser.
 - **[StrongCSVVisualizer](https://github.com/Neyu703/StrongCSVVisualizer)**: charts and records for your Strong workout export, entirely in the browser. [Try it](https://neyu703.github.io/StrongCSVVisualizer/)
 - **[mdb-repair](https://github.com/Neyu703/mdb-repair)**: checks broken Access databases in the browser and repairs them on Windows. [Try it](https://neyu703.github.io/mdb-repair/)
+- **[coords-checklist](https://github.com/Neyu703/coords-checklist)**: offline-capable checklist of Pokémon rally spots with coordinates. [Try it](https://neyu703.github.io/coords-checklist/)
+- **[claude-mods](https://github.com/Neyu703/claude-mods)**: Claude Code mods: synthwave theme, commit guard, status line and fail sounds.
+- **[base-css](https://github.com/Neyu703/base-css)**: responsive base CSS with tokens, reset, safe areas and a container for phone, tablet and desktop.
 
 ## Activity
 
-<table>
-  <tr>
-    <td width="50%"><img src="stats.svg" alt="Lines of code pushed" width="100%"></td>
-    <td width="50%"><img src="history.svg" alt="Lines of code pushed per month" width="100%"></td>
-  </tr>
-</table>
+<p>
+  <img src="https://raw.githubusercontent.com/Neyu703/Neyu703/output/stats.svg" alt="Lines of code pushed" width="400">
+  <img src="https://raw.githubusercontent.com/Neyu703/Neyu703/output/history.svg" alt="Lines of code pushed per month" width="400">
+</p>
