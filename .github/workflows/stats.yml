@@ -5,11 +5,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: stats
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Count lines
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
@@ -22,6 +26,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # One parentless commit on "output" keeps the main history free of stats updates
+          git checkout --orphan output
+          git rm -rf --cached --quiet .
           git add stats.svg history.svg
-          git diff --cached --quiet || git commit -m "chore: update stats"
-          git push
+          git commit -m "chore: update stats"
+          git push --force origin output
