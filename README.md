@@ -12,7 +12,6 @@ I build web apps and desktop tools, mostly with React, TypeScript and Python. At
 - **[mdb-repair](https://github.com/Neyu703/mdb-repair)**: checks broken Access databases in the browser and repairs them on Windows. [Try it](https://neyu703.github.io/mdb-repair/)
 - **[coords-checklist](https://github.com/Neyu703/coords-checklist)**: offline-capable checklist of Pokémon rally spots with coordinates. [Try it](https://neyu703.github.io/coords-checklist/)
 - **[claude-mods](https://github.com/Neyu703/claude-mods)**: Claude Code mods: synthwave theme, commit guard, status line and fail sounds.
-- **[base-css](https://github.com/Neyu703/base-css)**: responsive base CSS with tokens, reset, safe areas and a container for phone, tablet and desktop.
 
 ## Activity
 
