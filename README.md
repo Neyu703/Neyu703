@@ -6,10 +6,10 @@ I build web apps and desktop tools, mostly with React, TypeScript and Python. At
 
 ## Projects
 
-You can open four of them right in the browser: **[neyu703.github.io](https://neyu703.github.io/)**
+You can open five of them right in the browser: **[neyu703.github.io](https://neyu703.github.io/)**
 
 - **[EternalFly](https://github.com/Neyu703/EternalFly)**: a spiking simulation of the fruit fly connectome (~139k neurons) reading a book, shown live in a 3D dashboard. [Try it](https://neyu703.github.io/EternalFly/)
-- **[ContentDownloader](https://github.com/Neyu703/ContentDownloader)**: paste a link, get MP3 or MP4. One Expo app for Android and the browser.
+- **[ContentDownloader](https://github.com/Neyu703/ContentDownloader)**: paste a link, get MP3 or MP4. One Expo app for Android and the browser. [Try it](https://neyu703.github.io/ContentDownloader/)
 - **[StrongCSVVisualizer](https://github.com/Neyu703/StrongCSVVisualizer)**: charts and records for your Strong workout export, entirely in the browser. [Try it](https://neyu703.github.io/StrongCSVVisualizer/)
 - **[mdb-repair](https://github.com/Neyu703/mdb-repair)**: checks broken Access databases in the browser and repairs them on Windows. [Try it](https://neyu703.github.io/mdb-repair/)
 - **[coords-checklist](https://github.com/Neyu703/coords-checklist)**: offline-capable checklist of Pokémon rally spots with coordinates. [Try it](https://neyu703.github.io/coords-checklist/)
