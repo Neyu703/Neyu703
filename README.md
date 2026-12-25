@@ -11,7 +11,6 @@ You can open six of them right in the browser: **[neyu703.github.io](https://ney
 - **[EternalFly](https://github.com/Neyu703/EternalFly)**: a spiking simulation of the fruit fly connectome (~139k neurons) reading a book, shown live in a 3D dashboard. [Try it](https://neyu703.github.io/EternalFly/)
 - **[mighty](https://github.com/Neyu703/mighty)**: my own workout tracker without a paywall. Installs to the home screen, works offline, keeps your data on the device and imports from Strong and Hevy. [Try it](https://neyu703.github.io/mighty/)
 - **[ContentDownloader](https://github.com/Neyu703/ContentDownloader)**: paste a link, get MP3 or MP4. One Expo app for Android and the browser. [Try it](https://neyu703.github.io/ContentDownloader/)
-- **[StrongCSVVisualizer](https://github.com/Neyu703/StrongCSVVisualizer)**: charts and records for your Strong workout export, entirely in the browser. [Try it](https://neyu703.github.io/StrongCSVVisualizer/)
 - **[mdb-repair](https://github.com/Neyu703/mdb-repair)**: checks broken Access databases in the browser and repairs them on Windows. [Try it](https://neyu703.github.io/mdb-repair/)
 - **[coords-checklist](https://github.com/Neyu703/coords-checklist)**: offline-capable checklist of Pokémon rally spots with coordinates. [Try it](https://neyu703.github.io/coords-checklist/)
 - **[claude-mods](https://github.com/Neyu703/claude-mods)**: Claude Code mods: synthwave theme, commit guard, status line and fail sounds.
