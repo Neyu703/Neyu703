@@ -1,5 +1,6 @@
-"""Write the pushed lines per period and per month across own and organization repositories into stats.svg and history.svg."""
+"""Write the pushed lines per period, month and language across own and organization repositories into SVG cards."""
 
+import collections
 import dataclasses
 import datetime
 import math
@@ -26,6 +27,28 @@ PERIODS = (
     ("All time", math.inf, 17, 5),
 )
 
+# File extensions per language; everything else (docs, configuration) is not counted as a language.
+LANGUAGES = {
+    "Python": (".py",),
+    "TypeScript": (".ts", ".tsx", ".mts"),
+    "JavaScript": (".js", ".jsx", ".mjs", ".cjs"),
+    "Delphi": (".pas", ".dpr", ".dpk"),
+    "CSS": (".css", ".scss"),
+    "HTML": (".html", ".htm"),
+    "SQL": (".sql",),
+    "PowerShell": (".ps1", ".psm1"),
+    "PHP": (".php",),
+    "Kotlin": (".kt", ".kts"),
+    "C#": (".cs",),
+    "Shell": (".sh", ".bash", ".bats", ".cmd", ".bat"),
+}
+LANGUAGE_OF = {
+    extension: name
+    for name, extensions in LANGUAGES.items()
+    for extension in extensions
+}
+SHOWN_LANGUAGES = 5
+
 STYLE = """<style>
   svg { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   .card { fill: #ffffff; stroke: #d0d7de; }
@@ -42,6 +65,10 @@ STYLE = """<style>
   .net-text { fill: #0969da; }
   .zero { stroke: #59636e; stroke-width: 1; }
   .big { font-size: 28px; font-weight: 700; }
+  .ink { fill: #1f2328; font-size: 14px; }
+  .track { fill: #59636e; opacity: 0.16; }
+  .bar { fill: #0969da; }
+  .rest { fill: #59636e; }
   .stop-added { stop-color: #1a7f37; }
   .stop-removed { stop-color: #cf222e; }
   .dot { fill: #0969da; stroke: #ffffff; stroke-width: 2; }
@@ -58,6 +85,10 @@ STYLE = """<style>
   @media (prefers-color-scheme: dark) {
     .card { fill: #0d1117; stroke: #30363d; }
     .muted { fill: #9198a1; }
+    .ink { fill: #e6edf3; }
+    .track { fill: #9198a1; opacity: 0.2; }
+    .bar { fill: #58a6ff; }
+    .rest { fill: #9198a1; }
     .added { fill: #3fb950; }
     .removed { fill: #f85149; }
     .grid { stroke: #30363d; }
@@ -251,6 +282,32 @@ def render_history(monthly: dict[tuple[int, int], Totals]) -> str:
     )
 
 
+def language_of(path: str) -> str | None:
+    # A rename ends in "new.py}" when only the last part of the path changed.
+    return LANGUAGE_OF.get(pathlib.PurePosixPath(path.rstrip('"}')).suffix.lower())
+
+
+def render_languages(lines: collections.Counter[str]) -> str:
+    """The largest languages as shares of all code lines added, the rest folded into one bar."""
+    total = max(lines.total(), 1)
+    shown = lines.most_common(SHOWN_LANGUAGES)
+    rows = [(name, amount, "bar") for name, amount in shown]
+    rows.append(("Other", lines.total() - sum(amount for _, amount in shown), "rest"))
+    body = ['<text class="muted" x="24" y="30">Languages, by lines added</text>']
+    for index, (name, amount, kind) in enumerate(rows):
+        y = 62 + index * 44
+        body += [
+            f'<text class="ink" x="24" y="{y}">{name}</text>',
+            f'<text class="ink number" x="456" y="{y}" text-anchor="end">{amount / total:.1%}</text>',
+            f'<rect class="track" x="24" y="{y + 8}" width="432" height="8" rx="4"/>',
+            f'<rect class="{kind}" x="24" y="{y + 8}" width="{432 * amount / total:.1f}" height="8" rx="4"/>',
+        ]
+    height = card_height()
+    return CARD.format(
+        style=STYLE, height=height, border=height - 1, body="\n".join(body)
+    )
+
+
 def run(*command: str, token: str) -> str:
     # Output is captured on purpose: logs of a public repo must not show private repo names.
     environment = {**os.environ, "GH_TOKEN": token}
@@ -297,6 +354,7 @@ def main() -> None:
     seen: set[str] = set()
     totals = [Totals() for _ in PERIODS]
     monthly: dict[tuple[int, int], Totals] = {}
+    languages: collections.Counter[str] = collections.Counter()
     now = time.time()
     with tempfile.TemporaryDirectory() as root:
         for index, (name, token) in enumerate(repositories):
@@ -360,9 +418,12 @@ def main() -> None:
                     for total in matching + ([month] if month else []):
                         total.added += int(parts[0])
                         total.removed += int(parts[1])
+                    if month and (language := language_of(parts[2])):
+                        languages[language] += int(parts[0])
 
     pathlib.Path("stats.svg").write_text(render_card(totals), "utf-8")
     pathlib.Path("history.svg").write_text(render_history(monthly), "utf-8")
+    pathlib.Path("languages.svg").write_text(render_languages(languages), "utf-8")
 
 
 if __name__ == "__main__":
