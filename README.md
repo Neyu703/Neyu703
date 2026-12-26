@@ -20,4 +20,5 @@ You can open six of them right in the browser: **[neyu703.github.io](https://ney
 <p>
   <img src="https://raw.githubusercontent.com/Neyu703/Neyu703/output/stats.svg" alt="Lines of code pushed" width="400">
   <img src="https://raw.githubusercontent.com/Neyu703/Neyu703/output/history.svg" alt="Lines of code pushed per month" width="400">
+  <img src="https://raw.githubusercontent.com/Neyu703/Neyu703/output/languages.svg" alt="Share of each language in the lines added" width="400">
 </p>
