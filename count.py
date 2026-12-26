@@ -27,9 +27,9 @@ PERIODS = (
     ("All time", math.inf, 17, 5),
 )
 
-# File extensions per language; everything else (docs, configuration) is not counted as a language.
+# File extensions per language; files of any other type are left out of the shares.
 LANGUAGES = {
-    "Python": (".py",),
+    "Python": (".py", ".pyi"),
     "TypeScript": (".ts", ".tsx", ".mts"),
     "JavaScript": (".js", ".jsx", ".mjs", ".cjs"),
     "Delphi": (".pas", ".dpr", ".dpk"),
@@ -41,13 +41,21 @@ LANGUAGES = {
     "Kotlin": (".kt", ".kts"),
     "C#": (".cs",),
     "Shell": (".sh", ".bash", ".bats", ".cmd", ".bat"),
+    "Markdown": (".md",),
+    "YAML": (".yml", ".yaml"),
+    "TOML": (".toml",),
+    "Inno Setup": (".iss",),
+    "Gradle": (".gradle",),
+    "Mermaid": (".mmd",),
 }
 LANGUAGE_OF = {
     extension: name
     for name, extensions in LANGUAGES.items()
     for extension in extensions
 }
-SHOWN_LANGUAGES = 5
+BAR_LANGUAGES = 5
+# Languages with fewer lines are not worth a mention.
+MIN_LANGUAGE_LINES = 100
 
 STYLE = """<style>
   svg { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -68,7 +76,6 @@ STYLE = """<style>
   .ink { fill: #1f2328; font-size: 14px; }
   .track { fill: #59636e; opacity: 0.16; }
   .bar { fill: #0969da; }
-  .rest { fill: #59636e; }
   .stop-added { stop-color: #1a7f37; }
   .stop-removed { stop-color: #cf222e; }
   .dot { fill: #0969da; stroke: #ffffff; stroke-width: 2; }
@@ -88,7 +95,6 @@ STYLE = """<style>
     .ink { fill: #e6edf3; }
     .track { fill: #9198a1; opacity: 0.2; }
     .bar { fill: #58a6ff; }
-    .rest { fill: #9198a1; }
     .added { fill: #3fb950; }
     .removed { fill: #f85149; }
     .grid { stroke: #30363d; }
@@ -288,21 +294,34 @@ def language_of(path: str) -> str | None:
 
 
 def render_languages(lines: collections.Counter[str]) -> str:
-    """The largest languages as shares of all code lines added, the rest folded into one bar."""
+    """Every language as its share of all lines added: the largest as bars, the rest as a list."""
     total = max(lines.total(), 1)
-    shown = lines.most_common(SHOWN_LANGUAGES)
-    rows = [(name, amount, "bar") for name, amount in shown]
-    rows.append(("Other", lines.total() - sum(amount for _, amount in shown), "rest"))
+    ranked = [
+        (name, amount)
+        for name, amount in lines.most_common()
+        if amount > MIN_LANGUAGE_LINES
+    ]
     body = ['<text class="muted" x="24" y="30">Languages, by lines added</text>']
-    for index, (name, amount, kind) in enumerate(rows):
+    for index, (name, amount) in enumerate(ranked[:BAR_LANGUAGES]):
         y = 62 + index * 44
         body += [
             f'<text class="ink" x="24" y="{y}">{name}</text>',
             f'<text class="ink number" x="456" y="{y}" text-anchor="end">{amount / total:.1%}</text>',
             f'<rect class="track" x="24" y="{y + 8}" width="432" height="8" rx="4"/>',
-            f'<rect class="{kind}" x="24" y="{y + 8}" width="{432 * amount / total:.1f}" height="8" rx="4"/>',
+            f'<rect class="bar" x="24" y="{y + 8}" width="{432 * amount / total:.1f}" height="8" rx="4"/>',
         ]
-    height = card_height()
+    rest = ranked[BAR_LANGUAGES:]
+    top = 62 + min(len(ranked), BAR_LANGUAGES) * 44
+    rows = math.ceil(len(rest) / 2)
+    for index, (name, amount) in enumerate(rest):
+        # Two columns, read downwards so the order by size stays visible.
+        x, y = 24 + index // rows * 228, top + index % rows * 24
+        share = f"{amount / total:.1%}" if amount / total >= 0.0005 else "&lt;0.1%"
+        body += [
+            f'<text class="muted" x="{x}" y="{y}">{name}</text>',
+            f'<text class="muted number" x="{x + 204}" y="{y}" text-anchor="end">{share}</text>',
+        ]
+    height = top + rows * 24 - 4
     return CARD.format(
         style=STYLE, height=height, border=height - 1, body="\n".join(body)
     )
