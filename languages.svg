@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="422" viewBox="0 0 480 422">
+<style>
+  svg { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .card { fill: #ffffff; stroke: #d0d7de; }
+  .muted { fill: #59636e; font-size: 13px; }
+  .small { font-size: 11px; }
+  .number { font-weight: 700; }
+  .added { fill: #1a7f37; }
+  .removed { fill: #cf222e; }
+  .grid { stroke: #d0d7de; stroke-width: 1; stroke-dasharray: 2 4; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .line.added { fill: none; stroke: #1a7f37; }
+  .line.removed { fill: none; stroke: #cf222e; }
+  .line.net { fill: none; stroke: #0969da; stroke-width: 2.5; }
+  .net-text { fill: #0969da; }
+  .zero { stroke: #59636e; stroke-width: 1; }
+  .big { font-size: 28px; font-weight: 700; }
+  .ink { fill: #1f2328; font-size: 14px; }
+  .track { fill: #59636e; opacity: 0.16; }
+  .bar { fill: #0969da; }
+  .stop-added { stop-color: #1a7f37; }
+  .stop-removed { stop-color: #cf222e; }
+  .dot { fill: #0969da; stroke: #ffffff; stroke-width: 2; }
+  .ring { fill: none; stroke: #0969da; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.4s ease-out 2s infinite; opacity: 0; }
+  .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+  .fade { opacity: 0; animation: fade 1.2s ease-out 0.6s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pulse { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+  @media (prefers-reduced-motion: reduce) {
+    .draw, .fade, .ring { animation: none; stroke-dashoffset: 0; opacity: 1; }
+    .ring { opacity: 0; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .card { fill: #0d1117; stroke: #30363d; }
+    .muted { fill: #9198a1; }
+    .ink { fill: #e6edf3; }
+    .track { fill: #9198a1; opacity: 0.2; }
+    .bar { fill: #58a6ff; }
+    .added { fill: #3fb950; }
+    .removed { fill: #f85149; }
+    .grid { stroke: #30363d; }
+    .line.added { stroke: #3fb950; }
+    .line.removed { stroke: #f85149; }
+    .line.net { stroke: #58a6ff; }
+    .net-text { fill: #58a6ff; }
+    .zero { stroke: #9198a1; }
+    .stop-added { stop-color: #3fb950; }
+    .stop-removed { stop-color: #f85149; }
+    .dot { fill: #58a6ff; stroke: #0d1117; }
+    .ring { stroke: #58a6ff; }
+  }
+</style>
+<rect class="card" x="0.5" y="0.5" width="479" height="421" rx="10"/>
+<text class="muted" x="24" y="30">Languages, by lines added</text>
+<text class="ink" x="24" y="62">Python</text>
+<text class="ink number" x="456" y="62" text-anchor="end">42.7%</text>
+<rect class="track" x="24" y="70" width="432" height="8" rx="4"/>
+<rect class="bar" x="24" y="70" width="184.3" height="8" rx="4"/>
+<text class="ink" x="24" y="106">TypeScript</text>
+<text class="ink number" x="456" y="106" text-anchor="end">25.1%</text>
+<rect class="track" x="24" y="114" width="432" height="8" rx="4"/>
+<rect class="bar" x="24" y="114" width="108.5" height="8" rx="4"/>
+<text class="ink" x="24" y="150">JavaScript</text>
+<text class="ink number" x="456" y="150" text-anchor="end">7.5%</text>
+<rect class="track" x="24" y="158" width="432" height="8" rx="4"/>
+<rect class="bar" x="24" y="158" width="32.3" height="8" rx="4"/>
+<text class="ink" x="24" y="194">CSS</text>
+<text class="ink number" x="456" y="194" text-anchor="end">6.1%</text>
+<rect class="track" x="24" y="202" width="432" height="8" rx="4"/>
+<rect class="bar" x="24" y="202" width="26.2" height="8" rx="4"/>
+<text class="ink" x="24" y="238">PHP</text>
+<text class="ink number" x="456" y="238" text-anchor="end">5.8%</text>
+<rect class="track" x="24" y="246" width="432" height="8" rx="4"/>
+<rect class="bar" x="24" y="246" width="25.0" height="8" rx="4"/>
+<text class="muted" x="24" y="282">Markdown</text>
+<text class="muted number" x="228" y="282" text-anchor="end">3.7%</text>
+<text class="muted" x="24" y="306">HTML</text>
+<text class="muted number" x="228" y="306" text-anchor="end">2.7%</text>
+<text class="muted" x="24" y="330">YAML</text>
+<text class="muted number" x="228" y="330" text-anchor="end">1.3%</text>
+<text class="muted" x="24" y="354">Shell</text>
+<text class="muted number" x="228" y="354" text-anchor="end">1.2%</text>
+<text class="muted" x="24" y="378">Kotlin</text>
+<text class="muted number" x="228" y="378" text-anchor="end">1.1%</text>
+<text class="muted" x="24" y="402">PowerShell</text>
+<text class="muted number" x="228" y="402" text-anchor="end">0.9%</text>
+<text class="muted" x="252" y="282">Delphi</text>
+<text class="muted number" x="456" y="282" text-anchor="end">0.9%</text>
+<text class="muted" x="252" y="306">SQL</text>
+<text class="muted number" x="456" y="306" text-anchor="end">0.5%</text>
+<text class="muted" x="252" y="330">TOML</text>
+<text class="muted number" x="456" y="330" text-anchor="end">0.3%</text>
+<text class="muted" x="252" y="354">C#</text>
+<text class="muted number" x="456" y="354" text-anchor="end">0.2%</text>
+<text class="muted" x="252" y="378">Gradle</text>
+<text class="muted number" x="456" y="378" text-anchor="end">0.1%</text>
+</svg>
